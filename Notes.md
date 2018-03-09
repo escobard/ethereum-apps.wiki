@@ -31,7 +31,7 @@
 		+  What is a transaction object?
 			+ record that describes one account attempting to send money to another account
 			+ this is then sent to the ether network to be processed
-				= each transaction has the following properties:
+				- each transaction has the following properties:
 					- nonce: this number states how many times a SENDER has sent a transaction.
 					- to: address of the account, where this money is being sent to
 					- value: the ammount of ehter to send to the target address defined in the to property
