@@ -1,5 +1,7 @@
 ## ETHER BASICS
 
+**_These notes may not be 100% correct yet, and will be updated as my understanding of the tech. stack grows_**
+
 ### NETWORKS
 
 - Every network contains nodes, which a are managed by one or many users
