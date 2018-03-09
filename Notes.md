@@ -47,12 +47,15 @@
 					- it then compiles the list of transactions into a block:
 						- this block is then validated, and it goes through a long process.
 							- this is the process known as MINING - the calculations taken to validate the block, are how users MINE a crypto currency. 
+	6) Once transaction is confirmed, it sends the transaction data to the corresponding users
 
 ### From BASIC BLOCKCHAIN tutorial - This entire process can be shown here: https://anders.com/blockchain/block.html
 
 - SHA256 Hash:
 	- looks like a bunch of random numbers
-	- fingerprints of whatever you type, a tiny amount or a huge amount, you will always receive a hash that is exactly that long
+	- fingerprints of whatever you type, a tiny amount or a huge amount, you will always receive a hash that is exactly 64 characters long
+	- a HASH is an encrypted piece of data, could be as small as a single character, or as larger as the constitution of the united states.
+	- no matter what though, the RETURNED piece of data, or the hash number, is always 64 characters long. 
 
 - In comparison to a BLOCK:
 	- a block is a SHA256 encrypted piece of data.
@@ -61,7 +64,8 @@
 		- Nounce: how many transactions sent 
 		- Data: whatever data the block contains, in most cases these are user transactions
 	- mining is essentialyl encrypting the block with calculations to encrypt the data the block contains.
-	- once a block has been MINED the hash of the block starts with 0000 or FOUR ZEROES which indicates it has been SIGNED
+	- once a block has been MINED the hash of the block starts with 0000-1000 which indicates it has been SIGNED
+	- we refer to the amount of time it takes to HASH (SIGN / ENCRYPT) the BLOCK as BLOCK TIME
 
 - In comparison to BLOCKCHAIN:
 	- contains a number of SIGNED blocks
@@ -83,6 +87,56 @@
 	- Essentially the balance is kept by the COINBASE DASHBOARD, maintaining a BALANCE for the user, and ensuring that the BALANCE can never go negative.
 	- the COINBASE BALANCE is added as an additional property to the TRANSACTION OBJECT, for each transaction made by the user.
 
+- BLOCK TIME:
+	- The ammount of time it takes to HASH / Calculate the encryption on any given block:
+	- Here is how the HASH is calculated:
+		- you can copy the hash, and paste it in a browser console
+		- place a 0x (instructs JS that this is a hash)
+		- once enter is pressed, a number is generated - in essence the hash is a number.
+		- So to re-iterate:
+			- The hash takes data + nonce to output the hash.
+			- The hash is then converted to a base 10 number.
+			- The hash this number then needs to be LESS than a target number, say 1000.
+			- The hash iterates the data until the target solution is found.
+			- This returns the VALUE of the hash, which can be between 0000-1000.
+			- The number is determined by the blockchain proof of work algo. which selects a target number.
+
 ### DIFFERENCES WITH BASIC BLOCKCHAIN AND ETHEREUM
 
-- 
+- BLOCK TIME for ETHEREUM:
+	- target block time is 15 seconds for the ether network, but in reality this is a variable factor:
+		- for example, if a HASH with a HIGH target number will take longer, so if the PREVIOUS block hash has a HIGH target number, the next hash will contain a LOWER target number which is easier to solve.
+		- Then an additional set of time is taken distributing the solution (or the new block in the blockchain) to other nodes.
+		- To check avarage block times for Ether, we can check: https://etherscan.io/chart/blocktime
+
+### SMART CONTRACTS:
+
+- Think of a Smart contract as an account, like the one created on MetaMask.
+- Instead of being controlled by a human being however, this is controlled by some ammount of code.
+	- This creates a behavioral pattern for the smart contract, to handle a transaction in a specific way.
+- Smart Contract accounts contain the following additional properties:
+	- balance: ammount of ether this account owns.
+	- storage: data storage for this contract.
+	- code: raw machine code for this contract.
+- Accounts created via metamask, are refered to as EXTERNAL ACCOUNTS
+- Acounts created for smart contracts, are called CONTRACT ACCOUNTS.
+	- Unlike EXTERNAL ACCOUNTS, CONTRACT ACCOUNTS are NETWORK SPECIFIC.
+	- In other words, contracts that work for the Rinkeby network will not work for the Kovan network, until re-deployed.
+	- contract production process:
+		1) create the contract locally - creates a CLASS
+		2) deploy it to the specific network.
+		3) creates an instance of smart contract within the network - or an INSTANCE of that class. 
+
+### SOLIDITY:
+
+- Used to develop smart contracts
+- strongly typed language
+- similar to javascript, with some big GOTCHA'S that will be explored later
+- Contract process with solidity:
+	- Solidity contract definition (code needed for the contract to work)
+	- Solidity compiler compiles the code into two seperate files:
+		- Byte code ready for deployment to network.
+		- Application Binary Interface (ABI):
+			- Key to write applications that utilize smart contracts.
+			- The ABI is used to interface the Byte code used for the smart constract, to visually show data from the contract.
+- we can use the remix online application to debug solidity code while writing it - remix.ethereum.org
