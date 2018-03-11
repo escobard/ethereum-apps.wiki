@@ -1,4 +1,4 @@
-## ETHER BASICS
+## ETHER BASICS - V0.1
 
 **_These notes may not be 100% accurate yet, and will be updated as my understanding of the tech. stack grows_**
 
@@ -126,7 +126,60 @@
 
 ### GAS:
 
-- 
+- In a nutshell, the GAS SYSTEM is meant to measure how much work we are executing with our code.
+- Think of this as a HOSTING FEE - is hosting free? No! We have to pay a fee.
+- Any time a smart contract is executed on an ethereum network, there is a GAS PRICE attached to it.
+- some applications start getting too expensive.
+	- remember that whoever is creating the transaction is the one that has to pay the gas price.
+- There is a list somewhere displaying the GAS cost for each operation type, try to find that later.
+	- GAS PRICE:
+		- The ammount of currency we are offering per transaction to handle gas used - usually in wei.
+		- Ammount of currency we are offering per unit of gas.
+			- For example:
+				- If I am willing to set gasPrice to 10, we would then multiply 10 by the total gas used for the entire contract.
+				- Say we are doing an addition operation (uses 3 gas, need to find a table with the gas cost prices), if we are paying 10 we, then we would pay a total of 30 wei for that function ALONE.
+				- The GAS COST is the TOTAL amount of gas paid at the end of the transaction.
+				- gas price x gas used = gas cost OR 10 wei x 3 = 30 wei in this case.
+	- startGas / gasLimit: 
+		- Represents the max units of gas that the transaction can consume.
+			- we are willing to pay AT MOST the set units of gas to run this contract.
+		- It's difficult to calculate the gas consumed in situations when a loop is utilized.
+			- if the gas limit is set to LOWER than the required ammount of gas to run the contract, the contract will stop running as shown in the following example:
+			- gasLimit: 10
+				- ADD - 3 gas
+				- SUBTRACT - 3 gas
+				------------------- the operation would stop right here since the gasLimit is set to 10
+				------------------- 3 + 3 = 6, adding the MULTIPLY function to the chain would set the
+				------------------- gas cost to 11, so the contract stops on the SUBTRACT function
+				- MULTIPLY - 5 gas
+				- EQ - 3 gas 
+				- TOTAL = 14 gas 
+
+### 12 word Mnemonic - mnemonic is a series of easy to memorize words:
+
+- a series of 12 random words, used to encrypt your account data
+- this 12 word mnemonic can be decrypted by the BIP39 mnemonic algorithm:
+	- This stores the public key, private key, and account address for MULTIPLE accounts.
+	- For multiple account storage, this is a fairly secure tactic
+	- METAMASK uses this data structure to generate accounts.
+- Creating a new password, after initially installing METAMASK creates a new MMNEOMNIC ALGORITHM:
+	- this is used to securely store a list of accounts which we can use.
+	- as soon as the VAULT is created, we are given 12 words which we can use to generate our mnemonic again.
+- we can use this tool to see how mnemonic account chains are created: https://iancoleman.io/bip39/
+	- we can paste our mnmonic into the bip39 field, to generate our account data
+	- at the bottom, we have a list of derived addresses.
+	- this is a fairly effective way to recover your accounts
+
+### Getting more ether
+
+- Go to https://faucet.rinkeby.io/
+	- The easiest way to request ether is with google+ using the following instructions:
+		1) sign in to google plus - https://plus.google.com/
+		2) make sure you are on the home tab
+		3) add a post (little red pencil bottom right)
+		4) paste only your ether account address as the content, make sure post is public.
+		5) click on the post, then copy the URL to the rinkeby faucet
+		6) your account is credited with the specified ammount
 
 ### SMART CONTRACTS:
 
@@ -211,3 +264,60 @@
 			- This allows us to test returned data, by analysing the INSTANCES created on the test network.
 			- We can also test the function callbacks to retreive data from the smart contract.
 			- We can also check the TRANSACTION OBJECT with each instance, by clicking on the details button within the console.
+
+## CONTRACT DEPLOYMENT - V0.2
+
+- How do we deploy our contract to the network?
+	- Several options- but all have the following problems:
+		- Undergoing rapid development
+		- Some things don't work well
+		- Some things don't work at all
+		- Stuff breaks - patience is required
+		- Truffle - most popular:
+			- One stop shop for development of etherium contracts, boilerplate contains:
+				- contract creation
+				- local testing
+				- deployment
+	- To solve this problem, we are going to create our own custom node boilerplate to allow:
+		- contract creation - set up solidity compiler to build our contracts.
+			- this allows us to generate the BYTE code necessary to deploy, and the code necessary to interact on the front end with JS
+		- local testing - set up mocha tester runner to test solidity code.
+		- deployment - set up deploy script to compile + deploy our contract.
+
+### LOCAL TESTING:
+
+- We are going to create a local ethereum network for testing with Ganache/TestRPC
+	- this tests contract deployment instances, and functionality
+		- For windows, users need to install the following global dependency:
+			`npm install --global --production windows-build-tools`
+- We will be using the ganache test ether network to deploy our tests 
+
+### WEB3
+
+- This is the absolute solution to access ethereum networks with javascript applications
+- version issues:
+	- v0.x.x:
+		- Primitive interface, only callbacks for async code
+		- most stackoverflow posts use the earlier versions of the API
+	- v1.x.x:
+		- support for promises + async/await
+		- we are using v1
+- A provider must be set up with web3 to communicate with an ethereum network.
+	- this allows us to send a request to the network (in v0.2's case, the ganache test network)
+		- ganache creates accounts automatically for us, and they are unlocked accounts.
+		- unlocked accounts to not need a private or public key to send / receive transactions.
+		- mostly encountered in testing environments
+	- which returns a response back to web3, which we then use within our application
+- We can use Web3 to create new contracts, or manipulate existing contracts
+- We can use 3 different websocket providers for web3 nodes:
+	- websocketprovider,
+	- httpprovider,
+	- ipcprovider - whenever you're using your same machine (local connections) this is what we use
+- The methods property are functions that are tied to our contract.
+	- in our case, we see the setMessage and message functions. 
+- The options property contains information about the contract deployed including:
+	- jsoninterface,
+	- data,
+	- from, 
+	- gasPrice, 
+	- gas
